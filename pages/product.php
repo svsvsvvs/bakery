@@ -46,12 +46,17 @@ if (!$product) {
                         <a href="../index.php#about" class="nav__link">О НАС</a>
                     </li>
                     <li class="nav__item">
-                        <?php if (isset($_SESSION['user'])): ?>
-                            <span class="nav__link"><?= htmlspecialchars($_SESSION['user']['name']) ?></span>
-                        <?php else: ?>
-                            <a href="../index.php" class="nav__link">ВХОД</a>
-                        <?php endif; ?>
-                    </li>
+    <?php if (isset($_SESSION['user'])): ?>
+        <a href="profile.php" class="nav__link">
+            <?= htmlspecialchars($_SESSION['user']['name']) ?>
+        </a>
+    <?php else: ?>
+        <a href="../index.php" class="nav__link">ВХОД</a>
+    <?php endif; ?>
+</li>
+<li class="nav__item">
+    <a href="../cart/index.php" class="nav__link">КОРЗИНА</a>
+</li>
                 </ul>
             </nav>
         </div>
@@ -150,9 +155,9 @@ if (!$product) {
             <div class="footer__socials socials">
                 <p class="socials__title">МЫ В СОЦИАЛЬНЫХ СЕТЯХ</p>
                 <div class="socials__list">
-                    <a href="#" class="socials__link">W</a>
-                    <a href="#" class="socials__link">I</a>
-                    <a href="#" class="socials__link">F</a>
+                     <a href="#" class="socials__link"> <img src="../assets/img/whatsapp.svg" alt="whatsapp"></a>
+                    <a href="#" class="socials__link"><img src="../assets/img/instagram.svg" alt="instgram"></a>
+                    <a href="#" class="socials__link"><img src="../assets/img/facebook.svg" alt="facebook"></a>
                 </div>
             </div>
         </div>

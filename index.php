@@ -52,17 +52,16 @@ session_start();
                         </li>
                         <li class="nav__item">
     <?php if (isset($_SESSION['user'])): ?>
-        <span class="nav__link"><?= htmlspecialchars($_SESSION['user']['name']) ?></span>
+        <a href="pages/profile.php" class="nav__link">
+            <?= htmlspecialchars($_SESSION['user']['name']) ?>
+        </a>
     <?php else: ?>
         <button type="button" class="nav__link nav__link--button" id="open-auth-modal">ВХОД</button>
     <?php endif; ?>
 </li>
 <li class="nav__item">
-    <?php if (isset($_SESSION['user'])): ?>
-        <a href="auth/logout.php" class="nav__link">ВЫЙТИ</a>
-    <?php endif; ?>
-    <li class="nav__item">
     <a href="cart/index.php" class="nav__link">КОРЗИНА</a>
+</li>
 </li>
 </li>
 </li>
